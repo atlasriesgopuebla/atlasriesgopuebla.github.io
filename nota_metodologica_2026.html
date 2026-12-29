@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nota metodológica · Atlas de Riesgo 2026</title>
+<style>
+:root{
+  --guinda:#872341; --guinda-osc:#5E192F; --guinda-ten:#F8F2F4;
+  --arena:#FAF8F5; --linea:#E4DED5;
+  --tinta:#2B2A28; --tinta-2:#514D48; --tinta-3:#857F77;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--arena); color:var(--tinta-2);
+  font-family:"Adelle Sans","Segoe UI",Verdana,sans-serif;
+  font-size:16px; line-height:1.62;
+}
+.hoja{max-width:860px; margin:0 auto; padding:56px 40px 96px}
+h1,h2,h3{color:var(--tinta); margin:0; font-weight:600}
+h1{font-size:36px; line-height:1.15; letter-spacing:-.01em}
+h2{font-size:23px; line-height:1.25; margin:52px 0 6px; color:var(--guinda)}
+h3{font-size:17px; margin:30px 0 6px}
+p{margin:0 0 14px}
+
+.volver{display:inline-block; font-size:13px; letter-spacing:.01em; color:#6b6762; text-decoration:none; font-weight:500; border-bottom:1px solid transparent; padding-bottom:1px}
+.volver:hover{color:var(--guinda); border-bottom-color:var(--guinda)}
+.volver.sep{margin:0 .62em; color:#b9b4ae; border:0; cursor:default}
+.marca{font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--guinda); font-weight:700; margin:0 0 18px}
+.sub{font-size:19px; line-height:1.45; color:var(--tinta-2); margin:16px 0 0}
+.regla{width:120px; height:6px; background:var(--guinda); margin:26px 0 0}
+.fecha{font-size:13.5px; color:var(--tinta-3); margin-top:22px}
+.num{display:inline-block; min-width:28px; color:var(--guinda); font-weight:700}
+table{width:100%; border-collapse:collapse; margin:16px 0 18px; font-size:14.5px}
+th{text-align:left; background:var(--guinda-ten); color:var(--tinta);
+  font-weight:700; padding:9px 11px; border:1px solid var(--linea); font-size:13.5px}
+td{padding:9px 11px; border:1px solid var(--linea); vertical-align:top; background:#fff}
+td.n{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+td.tot{background:var(--guinda-ten); font-weight:700}
+.aviso{background:var(--guinda-ten); border-left:5px solid var(--guinda);
+  padding:16px 20px; margin:18px 0}
+.aviso p:last-child{margin-bottom:0}
+.sobrio{border:1px solid var(--linea); background:#fff; padding:16px 20px; margin:18px 0}
+.sobrio p:last-child{margin-bottom:0}
+.grado{display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.06em;
+  text-transform:uppercase; padding:2px 7px; border:1px solid var(--linea);
+  background:var(--arena); color:var(--tinta-2); white-space:nowrap}
+.grado.d{border-color:var(--guinda); color:var(--guinda)}
+code{font-family:Consolas,"Courier New",monospace; font-size:13.5px;
+  background:#fff; border:1px solid var(--linea); padding:1px 5px}
+ul,ol{margin:0 0 14px; padding-left:22px}
+li{margin-bottom:7px}
+.pie{margin-top:56px; padding-top:18px; border-top:1px solid var(--linea);
+  font-size:13px; color:var(--tinta-3)}
+@media print{
+  .volver{display:none}
+  @page{size:Letter; margin:16mm 18mm}
+  body{background:#fff; font-size:10.5pt}
+  .hoja{max-width:none; padding:0}
+  h2{page-break-after:avoid} h3{page-break-after:avoid}
+  table,.aviso,.sobrio{page-break-inside:avoid}
+}
+/* Direcciones de descarga: caracter propio y SIN guion de particion, */
+/* porque una direccion cortada con guion se teclea mal desde el papel. */
+.url{font-family:Consolas,"Courier New",monospace; font-size:0.93em;
+  color:var(--tinta-2); hyphens:none; -webkit-hyphens:none;
+  overflow-wrap:break-word; word-break:break-word}
+@media print{.url{font-size:0.92em; color:var(--tinta-2)}}
+</style>
+</head>
+<body>
+<div class="hoja">
+
+<p style="margin:0 0 22px"><a class="volver" href="atlas_2026_rnid.html">&lsaquo; Volver al Atlas</a><span class="volver sep">&middot;</span><a class="volver" href="anexo_equivalencias_2026.html">Anexo de equivalencias</a></p>
+
+<p class="marca">Gobierno del Estado de Puebla · Secretaría de las Mujeres</p>
+<h1>Nota metodológica</h1>
+<p class="sub">Atlas de Riesgo para la Georreferenciación de las Violencias contra las
+Mujeres en el Estado de Puebla · Edición 2026</p>
+<div class="regla"></div>
+<p class="fecha">Diciembre de 2026. Esta nota acompaña al documento y a la versión
+interactiva, y se publica con ellos.</p>
+
+<div class="aviso">
+  <p><b>Para qué sirve este documento.</b> Deja por escrito qué cuenta el Atlas, de dónde
+  sale cada cifra, qué decisiones se tomaron al construirlo y qué no puede afirmarse con la
+  información disponible. Cualquier persona debería poder rehacer cualquier dato de esta
+  edición leyendo únicamente esta nota y descargando las fuentes públicas que cita.</p>
+</div>
+
+<h2><span class="num">1.</span> Qué cuenta esta edición y qué no</h2>
+
+<p>Esta edición cuenta <b>víctimas mujeres registradas en carpetas de investigación</b> del
+fuero común abiertas en el estado de Puebla entre el 1 de enero y el 30 de noviembre de 2026.
+La cifra es <b>33,658</b>.</p>
+
+<p>Tres precisiones que condicionan toda lectura posterior:</p>
+
+<ul>
+  <li><b>Una víctima no es una mujer.</b> Una misma mujer aparece una vez por cada delito
+  registrado en su carpeta. El total no debe leerse como «33,658 mujeres».</li>
+  <li><b>Una denuncia no es una atención.</b> Una mujer puede ser atendida muchas veces sin
+  denunciar nunca, y puede denunciar sin haber sido atendida. Las cifras de esta edición
+  <b>no son comparables con las de la edición 2023</b>, que contaba atenciones del CEDAVIM,
+  ni deben sumarse a ellas, ni colocarse con ellas en una misma serie.</li>
+  <li><b>Lo registrado no es lo ocurrido.</b> El indicador mide violencia registrada. Un
+  aumento puede significar que el sistema capta mejor, no que la situación empeore.</li>
+</ul>
+
+<h2><span class="num">2.</span> Las fuentes, una por una</h2>
+
+<table>
+  <tr><th style="width:27%">Fuente</th><th>Qué aporta y con qué corte</th></tr>
+  <tr>
+    <td><b>RNID</b><br>Registro Nacional de Incidencia Delictiva, Secretariado Ejecutivo
+    del Sistema Nacional de Seguridad Pública</td>
+    <td>Fichero de víctimas con desglose municipal, corte de <b>noviembre de 2026</b>. Cada
+    registro es un municipio × un delito × un sexo × un rango de edad, con una columna por
+    mes. Es la única fuente pública que cruza municipio y sexo.</td>
+  </tr>
+  <tr>
+    <td><b>SESNSP, serie municipal 2015-2025</b></td>
+    <td>Archivos XLSX anuales. Permiten once años de serie municipal para violencia
+    familiar, feminicidio y abuso sexual. No desglosan sexo.</td>
+  </tr>
+  <tr>
+    <td><b>CONAPO</b></td>
+    <td>Proyecciones de la población de los municipios de México 2015-2030. Población
+    femenina municipal <b>proyectada para 2026</b>: 3,702,919 mujeres en el estado. Es el
+    denominador de todas las tasas.</td>
+  </tr>
+  <tr>
+    <td><b>CEDAVIM, ejercicio 2022</b></td>
+    <td>Base facilitada por la dependencia para la edición 2023: 9,975 atenciones, de las
+    cuales 9,879 ocurrieron en el estado, en 119 de los 217 municipios, más 327 órdenes de
+    protección. <b>En esta edición se usa solo como constancia de lo publicado en 2023</b>,
+    en su propio apartado y con su año indicado, nunca en el mismo cuadro, mapa o gráfica
+    que las cifras de 2026.</td>
+  </tr>
+  <tr>
+    <td><b>Leyes aplicables</b></td>
+    <td>Textos vigentes, descargados de la fuente oficial y verificados contra ella. Ver el
+    apartado 7.</td>
+  </tr>
+  <tr>
+    <td><b>Cartografía municipal</b></td>
+    <td>INEGI. Marco Geoestadístico 2026, áreas geoestadísticas municipales de Puebla
+    (entidad 21). Los 217 municipios. Ver el apartado 5.4.</td>
+  </tr>
+  <tr>
+    <td><b>Plan de Acciones Emergentes de la Declaratoria de Alerta de Violencia de
+    Género</b></td>
+    <td>Plan 2023-2024 del Gobierno del Estado de Puebla. De él proceden la cita literal de la
+    <b>Medida 1 de Seguridad</b> que encabeza el documento y la acción que esa medida ordena
+    —actualizar este Atlas—, ambas en su página 36. No aporta cifras.</td>
+  </tr>
+  <tr>
+    <td><b>Llamadas de emergencia 9-1-1</b><br>Secretariado Ejecutivo del Sistema Nacional de
+    Seguridad Pública<br><i>consultada y no utilizada</i></td>
+    <td>Se descargó y se revisó registro a registro. No tiene columna de municipio, y en abril
+    de 2026 Puebla reporta cero en el incidente de violencia contra la mujer. Las razones de
+    no usarla están cuantificadas en el apartado 5.6.</td>
+  </tr>
+</table>
+
+<div class="sobrio">
+  <p><b>Advertencia técnica del propio SESNSP.</b> El archivo CSV consolidado 2015-2025 que
+  publica el Secretariado <b>no debe abrirse con un programa de hoja de cálculo</b>, porque
+  se abre de manera incompleta; así lo indica el documento <i>Para evitar errores antes de
+  su uso</i> que acompaña a la descarga. Las cifras de serie de esta edición se obtuvieron
+  con herramientas de análisis de datos y, además, <b>se contrastaron una a una contra los
+  archivos XLSX anuales</b>, que es el formato que el propio Secretariado señala como
+  seguro. Ambos coinciden.</p>
+</div>
+
+
+<h3>2.1 De dónde se descarga cada una</h3>
+
+<p>Las cuatro son públicas y se descargan sin registro ni solicitud. Las direcciones se
+comprobaron el <b>29 de diciembre de 2026</b>:</p>
+
+<table>
+  <tr><th style="width:30%">Fuente</th><th>Dónde se descarga</th></tr>
+  <tr><td><b>Registro Nacional de Incidencia Delictiva</b><br>
+      Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública</td>
+      <td>Portal de datos abiertos de incidencia delictiva:<br>
+      <span class="url">www.gob.mx/sesnsp/acciones-y-programas/datos-abiertos-de-incidencia-delictiva</span><br>
+      Publica las bases y <b>sus diccionarios de datos</b>.</td></tr>
+  <tr><td><b>Proyecciones de población</b><br>Consejo Nacional de Población</td>
+      <td>Conjunto de datos del portal nacional de datos abiertos:<br>
+      <span class="url">www.datos.gob.mx/dataset/f2b9b220-3ef7-4e3a-bde6-87e1dac78c6a</span><br>
+      Se cita la página del conjunto y no el enlace directo al archivo porque ese enlace
+      <b>ha dejado de responder</b> a las descargas hechas desde fuera del portal.</td></tr>
+  <tr><td><b>Subsistema de Información sobre Nacimientos</b><br>
+      Dirección General de Información en Salud, Secretaría de Salud</td>
+      <td><span class="url">www.dgis.salud.gob.mx/contenidos/basesdedatos/da_nacimientos_gobmx.html</span><br>
+      ⚠️ Esta página tiene el <b>certificado de HTTPS vencido</b>: escrita con
+      <span class="url">https://</span> da error de seguridad y parece caída; con
+      <span class="url">http://</span> responde con normalidad. Desde ahí se descargan
+      los archivos de cada año y el descriptor de variables.</td></tr>
+  <tr><td><b>Marco Geoestadístico</b><br>
+      Instituto Nacional de Estadística y Geografía</td>
+      <td><span class="url">www.inegi.org.mx/temas/mg/</span><br>
+      De la descarga se emplea la capa municipal, <span class="url">21mun.shp</span>, que
+      corresponde a Puebla.</td></tr>
+</table>
+
+<h3>2.2 El diccionario de variables</h3>
+
+<p>Cada archivo de origen se acompaña del documento que explica qué contiene cada columna
+y qué valores admite, porque sin él las cifras no se pueden reconstruir aunque se tengan
+los datos:</p>
+
+<ul>
+  <li>El del <b>Subsistema de Información sobre Nacimientos</b> se descarga de la misma
+  página que los datos y se entrega con los archivos fuente, con sus <b>85 variables</b>
+  descritas.</li>
+  <li>El del <b>Registro Nacional de Incidencia Delictiva</b> se publica en el mismo portal
+  de datos abiertos del Secretariado Ejecutivo, junto a las bases.</li>
+  <li>El archivo de <b>proyecciones de población</b> trae incorporada la correspondencia
+  entre clave y nombre de municipio, que es lo que se necesita para unirlo con el
+  registro.</li>
+</ul>
+
+<p>Los municipios se cruzan siempre por <b>clave oficial</b> y nunca por nombre: el estado
+tiene municipios de denominación casi idéntica, y un cruce por nombre los confundiría.</p>
+
+<h2><span class="num">3.</span> Los dos ejes de clasificación</h2>
+
+<h3>3.1 Qué mide cada eje, y por qué son dos</h3>
+
+<p>La ley clasifica la violencia contra las mujeres de dos maneras distintas y
+simultáneas, en dos capítulos del mismo título:</p>
+
+<ul>
+  <li>El <b>tipo</b> es <i>la naturaleza del daño</i>: física, psicológica, patrimonial,
+  económica, sexual. Responde a qué se le hizo a la mujer.</li>
+  <li>La <b>modalidad</b> es <i>el vínculo con quien agredió y el ámbito en que ocurrió</i>:
+  familiar, laboral o docente, en la comunidad, institucional, política, digital,
+  feminicida. Responde a quién se lo hizo y en qué relación.</li>
+</ul>
+
+<p>Un mismo hecho recibe una etiqueta de cada eje. La edición 2023 del Atlas trabajó así:
+dedicó un mapa de calor a cada uno de los seis tipos (figuras 21 a 26) y otro a cada una de
+las nueve modalidades (figuras 28 a 36). Esta edición conserva esa estructura.</p>
+
+<div class="aviso">
+  <p><b>La diferencia de fondo entre las dos ediciones.</b> El CEDAVIM es un centro de
+  atención: cuando una mujer acude, se registra en un campo qué tipo de violencia sufrió y
+  en qué modalidad, porque ella lo relata. El RNID es un registro de carpetas de
+  investigación: <b>solo consigna el nombre del delito</b>. No existe ninguna equivalencia
+  oficial publicada entre delitos y categorías de la ley.</p>
+  <p>En consecuencia, <b>la asignación de cada delito a un tipo y a una modalidad es
+  elaboración propia de este documento</b>, construida a partir del articulado que se cita
+  en cada caso. Se declara sobre cada gráfica que la emplea, y no únicamente aquí. La tabla
+  completa, delito por delito, se publica como anexo para que pueda comprobarse y
+  reproducirse.</p>
+</div>
+
+<h3>3.2 Los cuatro grados de certeza</h3>
+
+<p>No todas las asignaciones tienen el mismo valor. Se distinguen por escrito y
+<b>nunca se suman entre sí</b>:</p>
+
+<table>
+  <tr><th style="width:22%">Grado</th><th>Qué significa</th></tr>
+  <tr><td><span class="grado d">Directa</span></td>
+      <td>El tipo penal ya contiene, por sí mismo, el elemento que define la categoría
+      legal. No hay nada que suponer. Ejemplo: el artículo 10 fracción III enumera
+      literalmente las amenazas entre las conductas de violencia psicológica.</td></tr>
+  <tr><td><span class="grado">Condicionada</span></td>
+      <td>La categoría encaja solo si se cumple una circunstancia que el registro no
+      consigna. Se publica aparte y se señala en la gráfica.</td></tr>
+  <tr><td><span class="grado">No determinable</span></td>
+      <td>El propio tipo penal abarca varias categorías a la vez, o el registro no aporta
+      el dato necesario. No se asigna ninguna categoría y se dice así.</td></tr>
+  <tr><td><span class="grado">Sin correspondencia</span></td>
+      <td>El delito no se traduce a ninguna de las categorías que la ley estatal prevé.
+      <b>No es una laguna del documento</b>: es que la ley no lo contempla como violencia
+      contra las mujeres.</td></tr>
+</table>
+
+<h3>3.3 El eje de tipo de violencia</h3>
+
+<p>Resultado de aplicar el artículo 10 de la Ley para el Acceso de las Mujeres a una Vida
+Libre de Violencia del Estado de Puebla (LAMVLV) a los 40 delitos y 63 combinaciones de delito y
+subtipo que el registro presenta para mujeres en el periodo:</p>
+
+<table>
+  <tr><th>Tipo de violencia</th><th class="n">Víctimas</th><th class="n">%</th>
+      <th style="width:20%">Grado</th></tr>
+  <tr><td>Patrimonial · art. 10 fr. V</td><td class="n">11,769</td><td class="n">35,0</td>
+      <td><span class="grado ">Condicionada</span></td></tr>
+  <tr><td><b>No determinable</b> · art. 11</td><td class="n">9,872</td><td class="n">29,3</td>
+      <td><span class="grado ">No determ.</span></td></tr>
+  <tr><td>Sexual · art. 10 fr. VI</td><td class="n">3,778</td><td class="n">11,2</td>
+      <td><span class="grado d">Directa</span></td></tr>
+  <tr><td>Psicológica · art. 10 fr. III</td><td class="n">2,829</td><td class="n">8,4</td>
+      <td><span class="grado d">Directa</span></td></tr>
+  <tr><td>Física · art. 10 fr. I</td><td class="n">2,275</td><td class="n">6,8</td>
+      <td><span class="grado d">Directa</span></td></tr>
+  <tr><td><b>Sin correspondencia en la ley</b></td><td class="n">1,995</td><td class="n">5,9</td>
+      <td>—</td></tr>
+  <tr><td>Vicaria · art. 10 fr. VII</td><td class="n">428</td><td class="n">1,3</td>
+      <td><span class="grado ">Condicionada</span></td></tr>
+  <tr><td>Económica · art. 10 fr. IV</td><td class="n">339</td><td class="n">1,0</td>
+      <td><span class="grado d">Directa</span></td></tr>
+  <tr><td>Otro tipo análogo · art. 10 fr. VIII</td><td class="n">219</td><td class="n">0,7</td>
+      <td><span class="grado d">Directa</span></td></tr>
+  <tr><td>Otras —física y sexual— por el subtipo</td><td class="n">154</td><td class="n">0,5</td>
+      <td><span class="grado ">Condicionada</span></td></tr>
+  <tr><td class="tot">Total</td><td class="n tot">33,658</td><td class="n tot">100,0</td>
+      <td class="tot"></td></tr>
+</table>
+
+<div class="sobrio">
+  <p><b>Estas diez filas son las diez columnas del cuadro municipal.</b> El cuadro de
+  los 217 municipios lleva exactamente las mismas categorías y en el mismo orden, de
+  modo que filas y columnas dan el mismo total: 33 658. Los <b>dos tipos íntegramente
+  condicionados</b> —el patrimonial, con 11,769 casos, y el vicario, con 428— conservan
+  columna propia, porque son tipos que la ley nombra y esconderlos en un cajón común
+  impediría saber de qué delitos se trata; su encabezado dice
+  <b>«(condicionada)»</b>. Las asignaciones que quedan condicionadas por el
+  <i>subtipo</i> y no por el tipo —104 de física y 50 de sexual— se agrupan en una
+  sola columna, <b>«Otras (condicionadas)»</b>. Ninguna columna condicionada se suma
+  a las directas: las directas son <b>9,440</b> víctimas y las condicionadas <b>12,351</b>.
+  Los porcentajes van redondeados a un decimal y por eso suman 100,1 y no 100,0 exactos.</p>
+</div>
+
+<p><b>El 29,3 % que no se determina es el delito de violencia familiar.</b> No se le asigna
+un tipo porque el artículo 11 de la LAMVLV establece que la violencia en el ámbito
+familiar puede ejercerse «de manera física, verbal, psicológica, patrimonial, económica,
+sexual, obstétrica o cualquier otra de naturaleza análoga». El tipo penal comprende todas
+esas conductas a la vez y el registro no indica cuál de ellas se dio. Decidir que «es»
+violencia psicológica sería una decisión de quien elabora el Atlas, no de la ley ni de la
+fuente, y afectaría a casi un tercio de los registros.</p>
+
+<h3>3.4 El eje de modalidad</h3>
+
+<p>El alcance de la fuente es aquí más corto, y la razón es la siguiente. La modalidad depende
+del <b>vínculo con la persona agresora</b>, y ese es precisamente el dato que una carpeta de
+investigación clasificada por delito no contiene. El registro dice «Robo»: no dice si lo
+cometió la pareja o una persona desconocida.</p>
+
+<p>Solo se asigna modalidad cuando <b>el propio tipo penal exige el vínculo o el ámbito</b>
+para poder configurarse:</p>
+
+<table>
+  <tr><th>Modalidad</th><th class="n">Víctimas</th><th class="n">%</th>
+      <th style="width:20%">Grado</th></tr>
+  <tr><td><b>Ámbito no determinable</b></td><td class="n">22,357</td><td class="n">66,4</td>
+      <td><span class="grado">No determ.</span></td></tr>
+  <tr><td>Familiar · art. 11</td><td class="n">10,211</td><td class="n">30,3</td>
+      <td><span class="grado d">Directa</span></td></tr>
+  <tr><td>Familiar</td><td class="n">428</td><td class="n">1,3</td>
+      <td><span class="grado">Condicionada</span></td></tr>
+  <tr><td>Digital y mediática · art. 23 Bis</td><td class="n">422</td><td class="n">1,3</td>
+      <td><span class="grado d">Directa</span></td></tr>
+  <tr><td>Institucional · art. 19</td><td class="n">205</td><td class="n">0,6</td>
+      <td><span class="grado d">Directa</span></td></tr>
+  <tr><td>Feminicida · art. 22</td><td class="n">27</td><td class="n">0,1</td>
+      <td><span class="grado d">Directa</span></td></tr>
+  <tr><td>Política · art. 21 Bis</td><td class="n">8</td><td class="n">0,0</td>
+      <td><span class="grado">Condicionada</span></td></tr>
+  <tr><td class="tot">Total</td><td class="n tot">33,658</td><td class="n tot">100,0</td>
+      <td class="tot"></td></tr>
+</table>
+
+<p>En los cuadros municipales, las dos asignaciones condicionadas —428 de familiar y 8 de
+política, en total <b>436</b>— se agrupan igualmente en una columna, <b>«Ámbito
+condicionado»</b>, que no se suma a las directas. Las siete filas de arriba y las seis columnas del cuadro dan el
+mismo total: 33 658.</p>
+
+<p>Las modalidades <b>laboral o docente, en la comunidad, obstétrica y en el noviazgo</b> no
+aparecen con ningún registro. Esto <b>no significa que no ocurran</b>: significa que las
+conductas que las constituyen o bien no son delito, o bien se denuncian bajo un nombre que
+no revela el ámbito. Dejarlas en cero y decirlo es más exacto que repartir casos entre
+ellas.</p>
+
+<div class="aviso">
+  <p><b>Lo que se evitó deliberadamente.</b> Habría sido posible colocar los 22,357 casos de
+  ámbito no determinable bajo la modalidad «en la comunidad», con el argumento de que no
+  consta vínculo familiar. <b>No se hizo</b>, y queda constancia de por qué: la modalidad
+  «en la comunidad» del artículo 17 tiene un contenido propio y no es el cajón de lo que se
+  desconoce. Afirmar que dos de cada tres víctimas sufrieron violencia comunitaria, cuando
+  lo que ocurre es que no se sabe, sería una afirmación falsa con apariencia de dato.</p>
+</div>
+
+<h3>3.5 La modalidad familiar se define por el vínculo, no por el lugar</h3>
+
+<p>Es la confusión más frecuente al leer estos datos, y queda aquí deshecha. El artículo
+11 de la LAMVLV describe la violencia en el ámbito familiar como la ejercida
+<b>«dentro o fuera del domicilio familiar, cuando el agresor tenga o haya tenido una
+relación de parentesco por consanguinidad o afinidad, de matrimonio, concubinato, noviazgo o
+cualquier otra relación de hecho»</b>. Desde la reforma del 5 de agosto de 2024 se añade
+que también lo es cuando la persona agresora «tenga responsabilidades de cuidado o de apoyo,
+aunque no tenga una relación de parentesco».</p>
+
+<p>De ahí se sigue, y así debe leerse el mapa correspondiente:</p>
+
+<ul>
+  <li>Una agresión de la pareja <b>en la calle, en el trabajo o por teléfono</b> es violencia
+  familiar.</li>
+  <li>Una agresión de una persona desconocida <b>dentro del domicilio</b> no lo es.</li>
+  <li><b>«Familiar» no es sinónimo de «en el hogar».</b> El lugar de los hechos es otro eje
+  distinto: en la edición 2023 era la figura 37, «Lugares donde tuvo lugar la violencia».</li>
+</ul>
+
+<p>Las 10,211 víctimas de esta modalidad no son una clasificación de este documento: son
+exactamente las que el propio RNID agrupa bajo el bien jurídico afectado <b>«La familia»</b>.
+La cifra puede comprobarse filtrando esa columna en el fichero original.</p>
+
+<h3>3.6 La columna «Modalidad» del fichero no es la modalidad de la ley</h3>
+
+<p>El fichero del RNID incluye una columna llamada <code>Modalidad</code> cuyos valores son
+<i>Con violencia</i>, <i>Sin violencia</i>, <i>Con arma de fuego</i>, <i>En accidente de
+tránsito</i> y similares. Pertenece a la taxonomía interna del Secretariado y <b>no guarda
+relación alguna con las modalidades de violencia de la ley</b>. No se ha utilizado. Se
+advierte porque induce a error a quien abra el fichero.</p>
+
+<h2><span class="num">4.</span> Lo que la ley contempla y esta fuente no puede ver</h2>
+
+<p>Cuatro hallazgos que no son defectos del Atlas sino de la correspondencia entre un
+registro penal y una tipología de derechos humanos. Se exponen porque condicionan la
+lectura de las cifras.</p>
+
+<h3>4.1 La violencia económica apenas existe en un registro penal</h3>
+
+<p>El artículo 10 fracción IV define la violencia económica como las «limitaciones
+encaminadas a controlar el ingreso de sus percepciones económicas, así como la percepción
+de un salario menor por igual trabajo»; y añade que «también se considera como tal el
+incumplimiento de la obligación alimentaria».</p>
+
+<p>Controlar los ingresos de la pareja o pagar un salario menor <b>no constituye delito</b>:
+por tanto no genera carpeta de investigación y no puede aparecer aquí. Lo único que llega al
+registro es el incumplimiento de la obligación alimentaria, que la LAMVLV incluye de
+forma expresa. De ahí que esta categoría sume <b>339 víctimas, el 1,0 %</b>. La cifra no
+mide la violencia económica en Puebla: mide la parte de ella que es perseguible penalmente.</p>
+
+<h3>4.2 La violencia ácida no tiene registro posible</h3>
+
+<p>Puebla reconoce como tipo propio la <b>violencia ácida</b> (artículo 10 fracción II,
+incorporada por la reforma del 8 de marzo de 2023), que la ley general no contempla. El
+catálogo de delitos del RNID no tiene una categoría equivalente: un ataque con ácido se
+registra como <i>Lesiones</i>. Esta edición no puede cuantificarla, y no la presenta como
+cero por inexistencia sino como <b>no observable con esta fuente</b>.</p>
+
+<h3>4.3 El homicidio culposo queda fuera de la tipología legal</h3>
+
+<p>El artículo 10 fracción I define la violencia física como «todo acto que causa daño
+<b>no accidental</b>». De los 220 homicidios de mujeres del periodo, el desglose por subtipo
+del propio registro es:</p>
+
+<table>
+  <tr><th>Subtipo</th><th class="n">Víctimas</th><th>Tratamiento en esta edición</th></tr>
+  <tr><td>Homicidio culposo</td><td class="n">161</td>
+      <td>Sin correspondencia: el daño accidental queda excluido por la propia definición
+      legal</td></tr>
+  <tr><td>Homicidio doloso</td><td class="n">52</td><td>Violencia física</td></tr>
+  <tr><td>Tentativa de homicidio doloso</td><td class="n">7</td><td>Violencia física, en
+      grado de tentativa</td></tr>
+  <tr><td class="tot">Total</td><td class="n tot">220</td><td class="tot"></td></tr>
+</table>
+
+<h3>4.4 Feminicidio: 27 conductas, 18 muertes</h3>
+
+<p>El registro consigna <b>18 feminicidios consumados y 9 tentativas</b>. Ambas cifras
+integran la modalidad feminicida, porque el artículo 22 la define por la conducta y no por
+el resultado. <b>Donde este documento habla de mujeres asesinadas, la cifra es 18</b>; donde
+habla de violencia feminicida registrada, es 27. Las dos no se intercambian.</p>
+
+<p>Los 220 homicidios <b>no se cuentan como violencia feminicida</b>. Calificar una muerte
+como feminicidio exige acreditar razones de género, y esa calificación corresponde a la
+autoridad investigadora, no a este documento.</p>
+
+<h2><span class="num">5.</span> Los límites, cuantificados</h2>
+
+<h3>5.1 El 16 % de las víctimas no tiene sexo identificado</h3>
+
+<table>
+  <tr><th>Sexo registrado</th><th class="n">Víctimas</th><th class="n">Peso</th></tr>
+  <tr><td>Mujer</td><td class="n">33,658</td><td class="n">42,1 %</td></tr>
+  <tr><td>Hombre</td><td class="n">33,452</td><td class="n">41,9 %</td></tr>
+  <tr><td><b>No identificado</b></td><td class="n"><b>12,790</b></td><td class="n"><b>16,0 %</b></td></tr>
+  <tr><td class="tot">Total de víctimas en Puebla</td><td class="n tot">79,900</td>
+      <td class="n tot">100 %</td></tr>
+</table>
+
+<p>Las 12,790 víctimas sin sexo identificado <b>no están incluidas</b> en las 33 658. No se
+reparten al azar: 7,683 corresponden a robo, 1,691 a narcomenudeo y 1,154 a daño a la
+propiedad. Donde la víctima es una persona concreta —violencia familiar, lesiones, delitos
+sexuales— el sexo se registra; donde el bien afectado es material, con frecuencia no.</p>
+
+<div class="aviso">
+  <p><b>Consecuencia que debe tenerse presente al leer el eje de tipo.</b> Los delitos
+  patrimoniales están subregistrados para mujeres respecto del resto, no porque
+  ocurran menos sino porque en ellos se anota menos el sexo de la víctima: 7,683 de las
+  12,790 víctimas sin sexo identificado corresponden a robo y 1,154 a daño a la propiedad.
+  Por tanto, el <b>35,0 %</b> que esta edición consigna como patrimonial <b>es un
+  suelo, no una medida</b>. Y esa cifra <b>no se suma a las directas</b>: la fracción V
+  del artículo 10 exige que el acto <i>afecte la supervivencia de la víctima</i> y
+  que los bienes fueran suyos y <i>destinados a satisfacer sus necesidades</i>, y el
+  registro no acredita ninguna de las dos cosas. Esta advertencia se reproduce junto a
+  la gráfica de composición por tipo del Atlas.</p>
+</div>
+
+<h3>5.2 La serie no puede prolongarse más allá de 2025</h3>
+
+<p>El RNID sustituyó en enero de 2026 a la clasificación anterior, que tenía 53 delitos
+frente a los 71 actuales. Las dos series <b>no son empalmables</b>. Además, el desglose
+municipal por sexo existe desde 2026 y no antes: no hay forma de construir esta misma tabla
+para años anteriores con información pública.</p>
+
+<p>Lo que sí existe es la serie municipal 2015-2025 sin desglose de sexo, que esta edición
+utiliza para violencia familiar, feminicidio y abuso sexual. En Puebla, las denuncias por
+violencia familiar pasaron de <b>5,024 en 154 municipios</b> (2015) a <b>10,551 en 196
+municipios</b> (2025). El abuso sexual no aparece antes de 2018 porque la categoría se creó
+ese año: su ausencia previa no significa ausencia de hechos.</p>
+
+<h3>5.3 Cobertura territorial</h3>
+
+<p><b>215 de los 217 municipios</b> registran al menos una víctima mujer en el periodo. Solo
+<b>Camocuautla</b> y <b>Zoquiapan</b> quedan sin registro. La ausencia de registro no
+equivale a ausencia de violencia: significa que no se abrió ninguna carpeta de investigación
+con víctima mujer.</p>
+
+<h3>5.4 Cartografía: no hay límite que declarar</h3>
+
+<p>El mapa se dibuja con las <b>áreas geoestadísticas municipales del Marco
+Geoestadístico 2026</b> del INEGI, que es la cartografía oficial y contiene <b>los 217
+municipios</b> del estado. No falta ninguno.</p>
+
+<p>Se dibuja en la proyección en que el INEGI la publica —la cónica conforme de Lambert
+que ese instituto emplea para México, <i>Mexico_ITRF2008_LCC</i>— y no se reproyecta: una
+proyección conforme conserva las formas, que es lo que importa cuando lo que se mira es el
+contorno de cada municipio. La única transformación es trasladar y escalar el conjunto al
+lienzo del documento, e invertir el eje vertical, porque en pantalla crece hacia abajo.</p>
+
+<p>Los contornos se simplifican antes de dibujarlos, de 357,492 vértices a 23,764, para que
+el archivo siga pesando poco. La simplificación afecta al detalle del trazo, nunca a qué
+municipio es cuál ni a las cifras: estas se calculan sobre el registro, no sobre el
+dibujo.</p>
+
+<p>Los nombres de los municipios se toman también del catálogo del INEGI, que es quien lo
+publica. Difiere del de CONAPO en un solo caso, <b>Teteles de Ávila Castillo</b>, que el
+INEGI acentúa y CONAPO no.</p>
+
+<h3>5.5 Municipios pequeños: la tasa se dispara</h3>
+
+<p>Las tasas por cien mil mujeres de los municipios de población reducida son inestables:
+unos pocos casos producen tasas muy altas que no son comparables con las de los municipios
+grandes. El documento presenta siempre la tasa junto al número absoluto, y los cuadros
+permiten ordenar por cualquiera de las dos columnas, para que ninguna se lea sola.</p>
+
+<h3>5.6 Dos fuentes que no se incorporan, y por qué</h3>
+
+<p>El documento no agota lo que existe: hay dos fuentes que un atlas de riesgo podría
+esperar y que aquí no aparecen. Se declaran para que la ausencia no se lea como un olvido.</p>
+
+<p><b>a) Las llamadas al 9-1-1.</b> El fichero de llamadas de emergencia que publica el
+Secretariado Ejecutivo <b>no tiene columna de municipio</b>: sus campos son entidad,
+procedencia, tipo, incidente, año y los doce meses. Un atlas municipal no puede alimentarse
+de una fuente estatal. A eso se suma un hueco en el único indicador que interesaría:</p>
+
+<table>
+  <tr><th>Incidente «Violencia contra la mujer», 2026</th>
+      <th class="n">Marzo</th><th class="n">Abril</th><th class="n">Mayo</th></tr>
+  <tr><td>Puebla</td><td class="n">981</td><td class="n"><b>0</b></td><td class="n">1,341</td></tr>
+  <tr><td>Nacional</td><td class="n">23,188</td><td class="n">23,331</td><td class="n">27,967</td></tr>
+  <tr><td class="tot">Llamadas totales de Puebla</td><td class="n tot">175,933</td>
+      <td class="n tot">184,321</td><td class="n tot">209,318</td></tr>
+</table>
+
+<p>Puebla es <b>la única de las 32 entidades</b> que reporta cero en ese incidente en abril,
+en un mes en que el agregado nacional no baja. Y no es que no hubiera llamadas: el total de
+abril en Puebla está en línea con los meses vecinos. De las 206 filas con que Puebla figura
+en el fichero —cada incidente, por procedencia— <b>147 aparecen en cero en abril</b>, frente
+a 64 en marzo y 90 en mayo. Es un hueco de clasificación, no un descenso. El fichero tampoco
+llega tan lejos como el RNID: octubre, noviembre y diciembre están vacíos para las 32
+entidades, mientras que aquí se cuenta hasta noviembre.</p>
+
+<p><b>b) El mapa de los municipios con alerta.</b> La Declaratoria de Alerta de Violencia de
+Género se emitió para Puebla <b>el 8 de abril de 2019, para 50 municipios</b>, y de ella
+derivan 45 medidas —17 de prevención, 11 de seguridad y 17 de justicia—. Eso está
+verificado. Lo que haría falta para pintar el mapa es otra cosa: <b>la lista de los 50
+nombres</b>. En el documento oficial que la contiene, esa lista es una imagen y no texto, de
+modo que no puede leerse desde la fuente; la única versión en texto que obra en nuestro poder
+procede de un comunicado de prensa y contiene al menos dos grafías que no corresponden a
+ningún municipio del catálogo oficial. Tampoco está confirmado que la lista siga siendo hoy
+la misma. Por eso <b>no se dibuja ese mapa</b>: una capa de 50 municipios que no se puede
+verificar nombre por nombre no es publicable en un documento que servirá para focalizar
+recursos.</p>
+
+<div class="aviso">
+  <p><b>Lo que sí se hace con la alerta.</b> El documento cita, en su apartado de
+  presentación, el texto literal de la primera medida de seguridad de la Declaratoria
+  —georreferenciar los delitos cometidos contra las mujeres— y la acción concreta que esa
+  medida ordena: actualizar este Atlas. Es la única afirmación sobre la alerta que puede
+  sostenerse con el documento oficial en la mano.</p>
+</div>
+
+<h2><span class="num">6.</span> El análisis de riesgo: qué es dato y qué es decisión</h2>
+
+<p>El apartado de análisis de riesgo del documento no cuenta casos: los <b>ordena por
+prioridad de atención</b>. Como eso exige asignar valores que el registro no trae, aquí se
+separa lo que es dato de lo que es decisión de este documento, y se publican los dos
+enteros para que cualquiera pueda cambiar la decisión y rehacer el cálculo.</p>
+
+<table>
+  <tr><th style="width:24%">Qué es</th><th>De dónde sale</th></tr>
+  <tr><td><b>Dato</b></td>
+      <td>La frecuencia con que cada delito aparece en el registro, y el tipo de violencia
+      que se le asigna, con el mismo módulo de equivalencias que usa el resto del
+      documento y que se publica entero en el anexo.</td></tr>
+  <tr><td><b>Decisión de este documento</b></td>
+      <td>El nivel de impacto de cada tipo de violencia y los dos cortes del semáforo.
+      Ninguna de las dos cosas está en el registro ni en la ley.</td></tr>
+</table>
+
+<p><b>No se usa la pena del código penal</b> como medida del impacto, que sería lo más
+directo, porque no se dispone de copia oficial vigente del código del estado desde la que
+verificarla. Antes que apoyar una jerarquía en un texto no verificado, se declara el
+criterio propio.</p>
+
+<h3>6.1 Qué entra en el análisis y qué queda fuera</h3>
+
+<p>El análisis toma <b>solo los delitos que son violencia contra las mujeres</b>, no todo
+delito cuya víctima sea una mujer. De las 33,658 víctimas del registro entran
+<b>19,894</b>, y lo que queda fuera se dice cuánto suma y por qué:</p>
+
+<table>
+  <tr><th style="width:30%">Queda fuera</th><th style="width:14%">Víctimas</th><th>Por qué</th></tr>
+  <tr><td><b>Patrimonial</b></td><td>11,769</td>
+      <td>Un robo o un fraude afecta a una mujer, pero el registro no permite saber si
+      hubo el vínculo o el contexto que convierte un daño patrimonial en violencia de
+      género. Ordenarlos aquí como «riesgo de violencia» mezclaría cosas distintas.</td></tr>
+  <tr><td><b>Sin correspondencia</b></td><td>1,513</td>
+      <td>Los que el propio documento clasifica como no previstos en el artículo 10.</td></tr>
+  <tr><td><b>Lesiones culposas</b></td><td>482</td>
+      <td>Por el mismo motivo por el que el documento ya excluye el homicidio culposo: el
+      artículo 10 fracción I exige daño <b>no accidental</b>.</td></tr>
+</table>
+
+<p>Lo excluido y lo incluido suman el registro entero, sin pérdidas, y el documento lo
+comprueba cada vez que se genera.</p>
+
+<h3>6.2 La escala de impacto</h3>
+
+<p>Cuatro niveles, del 2 al 5, según el bien jurídico que el tipo penal ataca:</p>
+
+<table>
+  <tr><th style="width:9%">Nivel</th><th style="width:38%">Qué ataca</th><th>Criterio</th></tr>
+  <tr><td><b>5</b></td><td>La muerte de la mujer</td>
+      <td>Feminicidio y homicidio doloso consumados. El daño es irreversible.</td></tr>
+  <tr><td><b>4</b></td><td>La libertad y la seguridad sexual, la sustracción de hijas e
+      hijos, y la tentativa de muerte</td>
+      <td>Atacan la autodeterminación sexual, instrumentalizan a las hijas e hijos o
+      habrían causado la muerte de no mediar un impedimento.</td></tr>
+  <tr><td><b>3</b></td><td>La integridad física, la libertad personal y la dignidad</td>
+      <td>Daño físico doloso sin resultado de muerte, y los tipos análogos del artículo 10
+      fracción VIII.</td></tr>
+  <tr><td><b>2</b></td><td>El daño psicológico y económico, y la violencia familiar sin
+      tipo determinado</td>
+      <td>Para la violencia familiar este nivel es un <b>piso, no una medida</b>: el
+      registro no dice qué daño concreto se produjo, y si lo dijera el nivel solo podría
+      subir.</td></tr>
+</table>
+
+<h3>6.3 El peso específico de cada riesgo</h3>
+
+<p>El peso específico expresa, en una sola cifra, cuánto pesa cada riesgo <b>frente a
+todos los demás</b>. Se obtiene multiplicando las víctimas de ese riesgo por su nivel de
+impacto, y dividiendo entre la suma de ese mismo producto en todos los riesgos:</p>
+
+<div class="aviso">
+  <p><b>peso específico&nbsp;=&nbsp;100&nbsp;&times;&nbsp;(víctimas&nbsp;&times;&nbsp;nivel
+  de impacto)&nbsp;&divide;&nbsp;&Sigma;&nbsp;(víctimas&nbsp;&times;&nbsp;nivel de
+  impacto)</b></p>
+</div>
+
+<p>Así, los 30 riesgos con registro <b>suman 100</b>, y ninguno puede crecer sin
+que otro baje. Un riesgo muy frecuente y de impacto bajo puede pesar más que uno poco
+frecuente y de impacto máximo: el peso no dice cuál es más grave, dice <b>cuánta de la
+prioridad total se juega en cada uno</b>.</p>
+
+<h3>6.4 El plano de probabilidad e impacto, y su semáforo</h3>
+
+<p>El plano sitúa cada riesgo en dos ejes: la <b>probabilidad</b>, medida como la tasa de
+víctimas por cada cien mil mujeres del estado, y el <b>impacto</b>, que es el nivel
+anterior. No entran los 30 riesgos, porque un riesgo con dos o tres registros no
+se puede situar: entran los que reúnen <b>100 víctimas o más</b>, y además
+<b>todos los de nivel 5</b> aunque no lleguen a esa cifra, porque la muerte de una mujer no
+puede quedar fuera del plano por ser poco frecuente. Son 15 riesgos.</p>
+
+<p>La semaforización resulta de los dos cortes, y son los dos la decisión que se declaraba
+al principio de este apartado:</p>
+
+<table>
+  <tr><th style="width:22%">Color</th><th>Cuándo</th><th style="width:14%">Riesgos</th></tr>
+  <tr><td><b>Rojo</b></td>
+      <td>Tasa de <b>10,0 o más</b> por cada cien mil mujeres <b>y</b> nivel de
+      impacto <b>4 o 5</b>: alta probabilidad y alto impacto a la vez.</td>
+      <td>6</td></tr>
+  <tr><td><b>Ámbar</b></td>
+      <td>Una de las dos condiciones, no las dos.</td><td>6</td></tr>
+  <tr><td><b>Verde</b></td>
+      <td>Ninguna de las dos.</td><td>3</td></tr>
+</table>
+
+<p>El plano <b>ordena prioridades de atención; no predice dónde ocurrirá el próximo
+hecho</b>, y el documento lo advierte sobre la propia figura.</p>
+
+<h3>6.5 El índice municipal ponderado por gravedad</h3>
+
+<p>El mismo criterio aplicado al territorio: cada víctima de un municipio se multiplica por
+el nivel de impacto de su riesgo, y la suma se divide entre las víctimas del municipio. El
+resultado es una <b>gravedad media</b>, que no dice cuántos casos hay sino de qué clase
+son. Se publica solo para los municipios con <b>50 víctimas o más</b>, porque por
+debajo de esa cifra un solo caso grave mueve la media entera.</p>
+
+<h3>6.6 Por qué no hay tendencia de cada riesgo ni pronósticos</h3>
+
+<p>Los dos se declaran como lo que son: <b>contenido que esta edición no puede
+sostener</b>, y no se sustituyen por una estimación.</p>
+
+<ul>
+  <li><b>La tendencia de cada riesgo</b> exigiría la misma serie, con el mismo catálogo y
+  la misma unidad, repetida varios ejercicios. El registro de esta edición cubre once meses
+  de <b>un solo ejercicio</b>, y su arranque refleja además la puesta en marcha de la
+  captura, de modo que leer su variación mensual como tendencia sería leer el
+  funcionamiento del registro, no el fenómeno. La serie de 2023 a 2025 que el documento sí
+  publica <b>no se puede encadenar</b> con esta: cambia la fuente, cambia la unidad —cuenta
+  carpetas de investigación, no víctimas— y cambia el catálogo de delitos, como queda dicho
+  en el apartado 5.2.</li>
+  <li><b>Los pronósticos</b> necesitarían, además de esa serie homogénea, que lo registrado
+  guardara una relación estable con lo ocurrido. Mientras el documento mida <b>denuncia
+  registrada y no violencia ocurrida</b>, un aumento puede significar más violencia o más
+  denuncia, y no hay forma de distinguirlo desde el registro. Proyectar sobre esa base
+  daría una cifra con apariencia de precisión y sin contenido.</li>
+</ul>
+
+<p>Qué información cerraría las dos cosas está dicho en el apartado 8.</p>
+
+<h2><span class="num">7.</span> El marco legal que se aplica</h2>
+
+<p>Se trabaja con los textos <b>vigentes</b>, descargados y verificados contra la fuente
+oficial:</p>
+
+<ul>
+  <li><b>Ley General de Acceso de las Mujeres a una Vida Libre de Violencias.</b> Última
+  reforma publicada en el Diario Oficial de la Federación el <b>15 de enero de 2026</b>. La
+  ley cambió de nombre: dice «Violencias», en plural. Establece <b>6 tipos y 7
+  modalidades</b>.</li>
+  <li><b>Ley para el Acceso de las Mujeres a una Vida Libre de Violencia del Estado de
+  Puebla.</b> Texto consolidado del Congreso del Estado fechado el <b>24 de abril de
+  2026</b>; la reforma más reciente que incorpora es del <b>2 de abril de 2025</b>.
+  Establece <b>8 tipos y 9 modalidades</b>. <b>Es la que se aplica en esta edición</b>, por
+  ser la norma estatal y la más protectora, conforme al propio artículo 3 de esa ley.</li>
+</ul>
+
+<table>
+  <tr><th style="width:50%">Tipos · art. 10 de la LAMVLV</th>
+      <th>Modalidades · Título Segundo, Capítulo II</th></tr>
+  <tr><td>
+    I. Física<br>
+    II. <b>Ácida</b> <span style="color:var(--tinta-3)">(2023; no está en la ley general)</span><br>
+    III. Psicológica<br>
+    IV. Económica<br>
+    V. Patrimonial<br>
+    VI. Sexual<br>
+    VII. <b>Vicaria</b> <span style="color:var(--tinta-3)">(2022)</span><br>
+    VIII. Cualquier otro tipo análogo
+  </td><td>
+    Familiar · art. 11<br>
+    Laboral <b>o</b> docente · arts. 13-14<br>
+    En la comunidad · art. 17<br>
+    <b>Obstétrica</b> · art. 18 Bis <span style="color:var(--tinta-3)">(2020)</span><br>
+    Institucional · art. 19<br>
+    Política en razón de género · art. 21 Bis<br>
+    Feminicida · art. 22<br>
+    Digital y mediática · art. 23 Bis<br>
+    <b>En el noviazgo</b> · art. 23 Ter <span style="color:var(--tinta-3)">(2020)</span>
+  </td></tr>
+</table>
+
+<div class="sobrio">
+  <p><b>Por qué la tipología cambia respecto de la edición 2023.</b> El Atlas 2023 empleó 6
+  tipos y 9 modalidades. La LAMVLV se ha reformado varias veces desde entonces y hoy
+  dice otra cosa. Las diferencias son estas, y ninguna responde a un criterio de este
+  documento:</p>
+  <ul>
+    <li>Faltaban los tipos <b>ácida</b> y <b>vicaria</b>, incorporados a la ley en 2023 y
+    2022. Quedaban subsumidos en la categoría «otro tipo».</li>
+    <li>La categoría «otro tipo» <b>sí tiene fundamento</b>: es la fracción VIII del
+    artículo 10. Se conserva, con esa cita.</li>
+    <li>El Atlas 2023 separaba la modalidad <b>laboral</b> de la <b>escolar y docente</b>; la
+    LAMVLV las trata en una sola, «laboral o docente».</li>
+    <li>La modalidad <b>obstétrica</b> del Atlas 2023 es correcta y proviene de la ley
+    estatal (art. 18 Bis), no de la general, que no la contempla.</li>
+    <li>Falta la modalidad <b>en el noviazgo</b> (art. 23 Ter), vigente desde el 31 de
+    diciembre de 2020.</li>
+  </ul>
+</div>
+
+<h2><span class="num">8.</span> Qué información cerraría lo que aquí queda abierto</h2>
+
+<p>Las lagunas declaradas en esta nota no son subsanables con más trabajo sobre la misma
+fuente: dependen de qué campos registra cada sistema. Se deja constancia precisa de
+cuáles son, porque identifica exactamente qué habría que incorporar.</p>
+
+<table>
+  <tr><th style="width:34%">Lo que queda abierto</th><th>El dato que lo resolvería</th></tr>
+  <tr><td><b>El 66,4 % sin modalidad</b></td>
+      <td>El <b>vínculo entre la víctima y la persona agresora</b>. Es un campo de los
+      registros de atención y no de las carpetas de investigación.</td></tr>
+  <tr><td><b>El 29,3 % sin tipo</b><br>(violencia familiar)</td>
+      <td>El <b>tipo de violencia codificado</b> en la atención, que distingue qué daño
+      concreto se produjo dentro de un mismo expediente familiar.</td></tr>
+  <tr><td>Las modalidades <b>laboral o docente, obstétrica y en el noviazgo</b></td>
+      <td>Las conductas que las integran no son delito o no se denuncian como tales. Solo
+      aparecen donde se registra la atención, no la denuncia.</td></tr>
+  <tr><td><b>Violencia económica</b> más allá del impago de alimentos</td>
+      <td>Igual que la anterior: no es perseguible penalmente, por lo que únicamente consta
+      en un registro de atención.</td></tr>
+  <tr><td>El <b>lugar</b> de los hechos<br>(figura 37 de la edición 2023)</td>
+      <td>El campo de lugar del expediente de atención. El RNID registra el municipio donde
+      se abrió la carpeta, que no siempre es donde ocurrieron los hechos.</td></tr>
+  <tr><td><b>Violencia ácida</b></td>
+      <td>Un catálogo que la distinga de las lesiones genéricas.</td></tr>
+  <tr><td>El <b>mapa de los 50 municipios con alerta</b><br>(apartado 5.6)</td>
+      <td>La <b>lista oficial de los 50 nombres en texto</b>, y la constancia de si sigue
+      vigente. La Secretaría la tiene; en el plan publicado figura como imagen y no puede
+      leerse desde la fuente. Con esa lista, la capa se añade sin tocar ninguna cifra.</td></tr>
+</table>
+
+<p>Dicho de otro modo: esta edición agota lo que la información pública permite afirmar
+sobre el territorio con rigor. Lo que falta <b>no se puede deducir</b>, y este documento no
+lo deduce.</p>
+
+<h2><span class="num">9.</span> Cómo rehacer cualquier cifra de esta edición</h2>
+
+<ol>
+  <li>Descargar de la página de incidencia delictiva del Secretariado Ejecutivo el fichero de
+  <b>víctimas con desglose municipal</b> del RNID, corte de noviembre de 2026.</li>
+  <li>Filtrar <code>Entidad = Puebla</code> y <code>Sexo = Mujer</code>.</li>
+  <li>Sumar las columnas de <code>Enero</code> a <code>Noviembre</code>. El resultado es
+  33 658.</li>
+  <li>Agrupar por <code>Cve. Municipio</code> para los conteos municipales, por
+  <code>Tipo de delito</code> para la composición, y por <code>Rango de edad</code> para el
+  perfil.</li>
+  <li>Para el eje de tipo y el de modalidad, aplicar la <b>tabla de equivalencias</b> que se
+  publica como anexo, que da para cada delito y subtipo su categoría, su grado de certeza y
+  el artículo que la sostiene.</li>
+  <li>Para las tasas, dividir entre la población femenina municipal de CONAPO para 2026 y
+  multiplicar por cien mil.</li>
+</ol>
+
+<p>Los archivos de datos intermedios se entregan junto con el documento, de modo que la
+comprobación no exige rehacer el proceso completo.</p>
+
+<div class="pie">
+  <p>Las cifras de esta nota proceden de fuentes oficiales y son reproducibles desde ellas.
+  Ningún dato se estima ni se completa por inferencia. Donde la información no existe, el
+  documento lo dice. Donde la clasificación es elaboración propia, lo dice también, y publica
+  el criterio para que pueda revisarse.</p>
+</div>
+
+</div>
+</body>
+</html>
